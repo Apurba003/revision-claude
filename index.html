@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Turn a YouTube class, a topic or your own text into diagram-rich banking exam notes and save them as PDF.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>YaadSheet: Banking exam notes</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d2b6b'/%3E%3Cpath d='M7 20h18v5H7z' fill='%23ffe14d'/%3E%3Cpath d='M9 8h14M9 13h14' stroke='white' stroke-width='2.5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Kalam:wght@700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#" id="home">Yaad<span>Sheet</span></a>
+  <nav>
+    <button type="button" class="ghost" id="openLibrary">My notes <b id="libCount">0</b></button>
+    <button type="button" class="ghost" id="openSettings">API key</button>
+  </nav>
+</header>
+
+<main>
+  <section id="maker" class="maker">
+    <h1>Class dekho ek baar.<br><mark>Yaad rakho</mark> baar baar.</h1>
+    <p class="lead">YouTube class, topic ya apna text daalo. English notes milenge diagrams, memory tricks, solved examples aur quiz ke saath. PDF bana kar save karo.</p>
+
+    <form id="form" class="card" novalidate>
+      <div class="tabs" role="tablist" aria-label="Notes source">
+        <button type="button" role="tab" data-tab="youtube" aria-selected="true">YouTube link</button>
+        <button type="button" role="tab" data-tab="topic" aria-selected="false">Topic</button>
+        <button type="button" role="tab" data-tab="text" aria-selected="false">Paste text</button>
+      </div>
+
+      <div data-panel="youtube">
+        <label for="url">YouTube video link (public video)</label>
+        <input id="url" type="url" inputmode="url" placeholder="https://www.youtube.com/watch?v=..." autocomplete="off">
+      </div>
+      <div data-panel="topic" hidden>
+        <label for="topic">Topic name</label>
+        <input id="topic" type="text" placeholder="e.g. Repo rate and reverse repo rate" autocomplete="off">
+        <div id="chips" class="chips"></div>
+      </div>
+      <div data-panel="text" hidden>
+        <label for="text">Transcript or your own notes</label>
+        <textarea id="text" rows="7" placeholder="Paste the text here"></textarea>
+      </div>
+
+      <div class="row">
+        <div><label for="subject">Subject</label><select id="subject"></select></div>
+        <div><label for="exam">Exam</label><select id="exam"></select></div>
+        <div><label for="depth">Length</label>
+          <select id="depth">
+            <option value="full">Full handbook</option>
+            <option value="quick">Quick revision</option>
+          </select>
+        </div>
+      </div>
+
+      <button type="submit" class="primary" id="generate">Make my notes</button>
+      <button type="button" class="link" id="sample">Pehle sample notes dekho (API key nahi chahiye)</button>
+      <div id="status" class="status" role="status" aria-live="polite" hidden></div>
+    </form>
+  </section>
+
+  <section id="result" hidden>
+    <div class="toolbar">
+      <button type="button" class="ghost" id="back">&larr; New notes</button>
+      <span class="spacer"></span>
+      <label class="check"><input type="checkbox" id="inkSaver"> Ink saver</label>
+      <button type="button" class="primary small" id="pdf">Save as PDF</button>
+    </div>
+    <article id="sheet" class="sheet"></article>
+
+    <section class="ask card">
+      <h2>Doubt poochho</h2>
+      <p class="hint">In notes ke baare mein sawaal, aur examples, ya question ki photo (max 4).</p>
+      <div id="chat" class="chat" aria-live="polite"></div>
+      <form id="askForm">
+        <textarea id="question" rows="2" placeholder="e.g. Explain section 2 with one more example"></textarea>
+        <div class="askrow">
+          <input id="photos" type="file" accept="image/png,image/jpeg,image/webp" multiple aria-label="Attach photos">
+          <button type="submit" class="primary small" id="askBtn">Ask</button>
+        </div>
+      </form>
+    </section>
+  </section>
+</main>
+
+<dialog id="settings">
+  <form method="dialog" class="dlg">
+    <h2>Gemini API key</h2>
+    <p>Key sirf is browser mein save hoti hai aur seedha Google ko jaati hai. <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio se key banao</a>.</p>
+    <label for="key">API key</label>
+    <input id="key" type="password" autocomplete="off" spellcheck="false">
+    <label for="model">Model</label>
+    <select id="model"></select>
+    <label class="check"><input type="checkbox" id="lowRes" checked> Long video mode (kam tokens use karta hai; board ka chhota text miss ho sakta hai)</label>
+    <div id="keyStatus" class="status" role="status" hidden></div>
+    <div class="dlgrow">
+      <button type="button" class="ghost" id="testKey">Test key</button>
+      <button type="button" class="ghost" id="removeKey">Remove key</button>
+      <span class="spacer"></span>
+      <button type="button" class="primary small" id="saveKey">Save</button>
+      <button class="ghost" value="close">Close</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="library">
+  <form method="dialog" class="dlg">
+    <h2>My notes</h2>
+    <p class="hint">Notes is browser mein save hote hain. Backup file download karke rakho.</p>
+    <input id="search" type="search" placeholder="Search notes" aria-label="Search notes">
+    <ul id="list" class="list"></ul>
+    <div class="dlgrow">
+      <button type="button" class="ghost" id="exportBtn">Download backup</button>
+      <label class="ghost filebtn">Restore backup<input type="file" id="importFile" accept="application/json,.json" hidden></label>
+      <span class="spacer"></span>
+      <button class="ghost" value="close">Close</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

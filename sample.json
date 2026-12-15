@@ -1,0 +1,64 @@
+{
+  "title": "Reserve Bank of India: the basics",
+  "subject": "Banking and General Awareness",
+  "bigPicture": "RBI is India's central bank. It is the bank of banks and of the government, and it controls how much money flows in the economy.",
+  "sections": [
+    {
+      "heading": "RBI at a glance",
+      "points": ["Set up on 1 April 1935 under the RBI Act, 1934.", "Nationalised on 1 January 1949.", "Headquarters: Mumbai."],
+      "memoryTrick": "Born on April Fool's Day, but no joke: 1-4-1935.",
+      "examTip": "Do not mix up the year of establishment (1935) with the year of nationalisation (1949).",
+      "diagram": { "type": "timeline", "title": "Key dates", "items": [
+        { "label": "1934", "detail": "RBI Act passed" },
+        { "label": "1935", "detail": "RBI starts working" },
+        { "label": "1949", "detail": "RBI nationalised" }
+      ] }
+    },
+    {
+      "heading": "Main functions",
+      "points": ["Issues currency notes (the one rupee note is issued by the Government of India).", "Banker to the government and to banks.", "Manages foreign exchange and regulates banks."],
+      "memoryTrick": "I-B-M-R: Issue, Banker, Manage forex, Regulate.",
+      "examTip": "Coins and the one rupee note come from the Government of India.",
+      "diagram": { "type": "tree", "title": "What RBI does", "items": [
+        { "label": "RBI" },
+        { "label": "Issue", "detail": "Currency notes" },
+        { "label": "Banker", "detail": "To govt and banks" },
+        { "label": "Manage", "detail": "Foreign exchange" },
+        { "label": "Regulate", "detail": "Banks and NBFCs" }
+      ] }
+    },
+    {
+      "heading": "Repo rate and inflation",
+      "points": ["Repo rate: the rate at which RBI lends to banks against government securities.", "Higher repo rate makes loans costlier and usually cools inflation."],
+      "memoryTrick": "Repo up, loans up, spending down.",
+      "examTip": "The current repo rate changes. Verify the latest value before the exam.",
+      "diagram": { "type": "flow", "title": "Effect of a repo rate hike", "items": [
+        { "label": "Repo rate goes up" },
+        { "label": "Bank loans get costlier" },
+        { "label": "People spend less" },
+        { "label": "Inflation cools" }
+      ] }
+    },
+    {
+      "heading": "CRR vs SLR",
+      "points": ["Both are parts of deposits that banks must set aside."],
+      "memoryTrick": "CRR = Cash with RBI. SLR = Stays with the bank.",
+      "examTip": "Questions often ask who holds the reserve.",
+      "diagram": { "type": "table", "title": "Comparison", "columns": ["Point", "CRR", "SLR"], "rows": [
+        ["Kept as", "Cash", "Cash, gold or approved securities"],
+        ["Kept with", "RBI", "The bank itself"]
+      ] }
+    }
+  ],
+  "formulas": [],
+  "terms": [
+    { "term": "Central bank", "meaning": "The top bank that controls money and credit in a country." },
+    { "term": "Inflation", "meaning": "A general rise in prices over time." }
+  ],
+  "revision": ["RBI: set up 1935, nationalised 1949, HQ Mumbai.", "CRR is held with RBI; SLR is held by the bank.", "Repo up usually means inflation down."],
+  "quiz": [
+    { "question": "In which year did RBI start working?", "options": ["1934", "1935", "1947", "1949"], "answerIndex": 1, "why": "It was set up on 1 April 1935." },
+    { "question": "With whom is CRR kept?", "options": ["SEBI", "The bank itself", "RBI", "Finance Ministry"], "answerIndex": 2, "why": "CRR is cash kept with RBI." },
+    { "question": "Who issues the one rupee note?", "options": ["RBI", "Government of India", "SBI", "NABARD"], "answerIndex": 1, "why": "The one rupee note is issued by the Government of India." }
+  ]
+}
